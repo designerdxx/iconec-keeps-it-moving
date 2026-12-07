@@ -8,7 +8,7 @@
 <meta name="description" content="Three ways to fix the homepage’s “Most fine jewelry / Iconec keeps it moving” section on phones, inside the Instagram browser.">
 <meta property="og:title" content="Iconec · Keeps it moving, mobile">
 <meta property="og:description" content="B, C and D, live in the Instagram browser. Scroll inside each phone.">
-<meta property="og:image" content="https://designerdxx.github.io/iconec-keeps-it-moving/og.png?v=1">
+<meta property="og:image" content="https://designerdxx.github.io/iconec-keeps-it-moving/og.png?v=2">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,9 @@ html,body{margin:0;background:#fff;color:var(--ink);font:400 13px/18px Inter,ui-
 .site>header p{margin:0;color:var(--ink2)}
 .phones{display:flex;gap:var(--gap);justify-content:center}
 .ph-fig{margin:0;position:relative;width:var(--cw)}
-.clipw{position:relative;width:var(--cw);height:calc(var(--cw) * 874 / 402);border-radius:calc(var(--s) * 62px);overflow:hidden;box-shadow:0 0 0 1px rgba(20,26,20,.1),0 30px 60px -30px rgba(20,26,20,.28);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.shw{position:relative;width:var(--cw);height:calc(var(--cw) * 874 / 402);border-radius:calc(var(--s) * 62px);background:#fff;box-shadow:0 30px 60px -24px rgba(20,26,20,.28),0 2px 6px rgba(20,26,20,.06)}
+.shw::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(20,26,20,.16);pointer-events:none;z-index:2}
+.clipw{position:relative;width:100%;height:100%;border-radius:inherit;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black)}
 .clipw iframe{position:absolute;left:0;top:0;width:402px;height:874px;border:0;transform:scale(var(--s));transform-origin:0 0;background:#fff}
 .open{display:none}
 figcaption{margin-top:20px;display:grid;gap:2px}
@@ -46,9 +48,9 @@ figcaption b{font-weight:500}figcaption span{color:var(--ink2)}
 <main class="site">
 <header><div><h1>Iconec · Keeps it moving, mobile</h1><p>The homepage’s “Most fine jewelry” section, redesigned for phones. Shown in the Instagram browser.</p></div><p class="hint">Scroll inside each phone.</p></header>
 <div class="phones">
-<figure class="ph-fig"><a class="open" href="b.html" aria-label="Open B · The piece, in light full screen"></a><div class="clipw"><iframe src="b.html" title="B · The piece, in light" loading="eager" scrolling="no"></iframe></div><figcaption><b>B · The piece, in light</b><span>The photo fades into the green, then the next piece opens.</span></figcaption></figure>
-<figure class="ph-fig"><a class="open" href="c.html" aria-label="Open C · One page, no pin full screen"></a><div class="clipw"><iframe src="c.html" title="C · One page, no pin" loading="eager" scrolling="no"></iframe></div><figcaption><b>C · One page, no pin</b><span>No pinned scroll. The lines light up as the section arrives.</span></figcaption></figure>
-<figure class="ph-fig"><a class="open" href="d.html" aria-label="Open D · Same scene, one edge full screen"></a><div class="clipw"><iframe src="d.html" title="D · Same scene, one edge" loading="eager" scrolling="no"></iframe></div><figcaption><b>D · Same scene, one edge</b><span>Today’s card on the text’s edge, turning into the next piece.</span></figcaption></figure>
+<figure class="ph-fig"><a class="open" href="b.html" aria-label="Open B · The piece, in light full screen"></a><div class="shw"><div class="clipw"><iframe src="b.html" title="B · The piece, in light" loading="eager" scrolling="no"></iframe></div></div><figcaption><b>B · The piece, in light</b><span>The photo fades into the green, then the next piece opens.</span></figcaption></figure>
+<figure class="ph-fig"><a class="open" href="c.html" aria-label="Open C · One page, no pin full screen"></a><div class="shw"><div class="clipw"><iframe src="c.html" title="C · One page, no pin" loading="eager" scrolling="no"></iframe></div></div><figcaption><b>C · One page, no pin</b><span>No pinned scroll. The lines light up as the section arrives.</span></figcaption></figure>
+<figure class="ph-fig"><a class="open" href="d.html" aria-label="Open D · Same scene, one edge full screen"></a><div class="shw"><div class="clipw"><iframe src="d.html" title="D · Same scene, one edge" loading="eager" scrolling="no"></iframe></div></div><figcaption><b>D · Same scene, one edge</b><span>Today’s card on the text’s edge, turning into the next piece.</span></figcaption></figure>
 </div>
 <ul class="list">
 <li><a href="b.html"><b>B · The piece, in light</b><span>The photo fades into the green, then the next piece opens.</span></a></li>
