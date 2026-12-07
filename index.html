@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Iconec · Keeps it moving, mobile</title>
+<meta name="description" content="Three ways to fix the homepage’s “Most fine jewelry / Iconec keeps it moving” section on phones, inside the Instagram browser.">
+<meta property="og:title" content="Iconec · Keeps it moving, mobile">
+<meta property="og:description" content="B, C and D, live in the Instagram browser. Scroll inside each phone.">
+<meta property="og:image" content="https://designerdxx.github.io/iconec-keeps-it-moving/og.png?v=1">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141A14;--ink2:rgba(20,26,20,.6);--gap:56px}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:400 13px/18px Inter,ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';-webkit-font-smoothing:antialiased}
+::selection{background:#284423;color:#F8F8F2}
+.site{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:32px 24px}
+.site>header,.phones{width:var(--gw,auto);margin:0 auto}
+.site>header{display:flex;justify-content:space-between;gap:24px;margin-bottom:40px}
+.site>header h1{margin:0;font:inherit;font-weight:500}
+.site>header p{margin:0;color:var(--ink2)}
+.phones{display:flex;gap:var(--gap);justify-content:center}
+.ph-fig{margin:0;position:relative;width:var(--cw)}
+.clipw{position:relative;width:var(--cw);height:calc(var(--cw) * 874 / 402);border-radius:calc(var(--s) * 62px);overflow:hidden;box-shadow:0 0 0 1px rgba(20,26,20,.1),0 30px 60px -30px rgba(20,26,20,.28);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.clipw iframe{position:absolute;left:0;top:0;width:402px;height:874px;border:0;transform:scale(var(--s));transform-origin:0 0;background:#fff}
+.open{display:none}
+figcaption{margin-top:20px;display:grid;gap:2px}
+figcaption b{font-weight:500}figcaption span{color:var(--ink2)}
+.list{display:none}
+@media (max-width:599px){
+  .site{justify-content:flex-start;padding:28px 20px}
+  .site>header{flex-direction:column;gap:4px;margin-bottom:24px}
+  .phones{display:none}
+  .list{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid rgba(20,26,20,.1)}
+  .list a{display:grid;gap:2px;padding:16px 0;border-bottom:1px solid rgba(20,26,20,.1);color:inherit;text-decoration:none;transition:transform .12s cubic-bezier(.16,1,.3,1)}
+  .list a:active{transform:scale(.98)}
+  .list b{font-weight:500;font-size:15px;line-height:22px}.list span{color:var(--ink2)}
+}
+</style>
+</head>
+<body>
+<main class="site">
+<header><div><h1>Iconec · Keeps it moving, mobile</h1><p>The homepage’s “Most fine jewelry” section, redesigned for phones. Shown in the Instagram browser.</p></div><p class="hint">Scroll inside each phone.</p></header>
+<div class="phones">
+<figure class="ph-fig"><a class="open" href="b.html" aria-label="Open B · The piece, in light full screen"></a><div class="clipw"><iframe src="b.html" title="B · The piece, in light" loading="eager" scrolling="no"></iframe></div><figcaption><b>B · The piece, in light</b><span>The photo fades into the green, then the next piece opens.</span></figcaption></figure>
+<figure class="ph-fig"><a class="open" href="c.html" aria-label="Open C · One page, no pin full screen"></a><div class="clipw"><iframe src="c.html" title="C · One page, no pin" loading="eager" scrolling="no"></iframe></div><figcaption><b>C · One page, no pin</b><span>No pinned scroll. The lines light up as the section arrives.</span></figcaption></figure>
+<figure class="ph-fig"><a class="open" href="d.html" aria-label="Open D · Same scene, one edge full screen"></a><div class="clipw"><iframe src="d.html" title="D · Same scene, one edge" loading="eager" scrolling="no"></iframe></div><figcaption><b>D · Same scene, one edge</b><span>Today’s card on the text’s edge, turning into the next piece.</span></figcaption></figure>
+</div>
+<ul class="list">
+<li><a href="b.html"><b>B · The piece, in light</b><span>The photo fades into the green, then the next piece opens.</span></a></li>
+<li><a href="c.html"><b>C · One page, no pin</b><span>No pinned scroll. The lines light up as the section arrives.</span></a></li>
+<li><a href="d.html"><b>D · Same scene, one edge</b><span>Today’s card on the text’s edge, turning into the next piece.</span></a></li>
+</ul>
+</main>
+<script>
+(function(){
+var root = document.documentElement, ph = document.querySelector('.phones');
+function fit(){
+  if (innerWidth < 600) return;
+  var n = 3, gap = 56, hd = document.querySelector('.site>header').offsetHeight;
+  var cap = document.querySelector('figcaption').offsetHeight + 20;
+  var byW = (Math.min(innerWidth - 48, 1600) - gap * (n - 1)) / n / 402;
+  var byH = (innerHeight - 64 - hd - 40 - cap - 16) / 874;
+  var s = Math.max(.45, Math.min(1, byW, byH));
+  root.style.setProperty('--s', s);
+  root.style.setProperty('--cw', (402 * s) + 'px');
+  root.style.setProperty('--gw', (402 * s * n + gap * (n - 1)) + 'px');
+}
+addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>
