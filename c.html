@@ -206,11 +206,11 @@ html.bare .b-tx{top:calc(clamp(260px,calc(var(--vh) - 228px),520px) + 28px)}
 var bare = /[?&]bare/.test(location.search) || (window.top === window.self && innerWidth < 600);
 if (bare) document.documentElement.classList.add('bare');
 var ph = document.querySelector('.ph'), sc = document.querySelector('[data-ref=sc]'),
-    pin = document.querySelector('[data-ref=pin]'), rot = document.querySelector('[data-ref=rot]'), k = -1;
+    pin = document.querySelector('[data-ref=pin]'), rot = document.querySelector('[data-ref=rot]'), k = 0; // markup starts in k0
 function set(n){ if (n === k) return; ph.classList.remove('k' + k); ph.classList.add('k' + n); k = n;
   if (row && n < N && row.scrollLeft) row.scrollTo({left: 0, behavior: 'smooth'}); }
 // measure once (and on resize / font load), never inside the scroll handler: no forced layout per frame
-var T = JSON.parse(ph.getAttribute('data-t') || '[.12,.3,.48,.68]'), N = T.length, H = .015, top = 0, range = 1;
+var T = JSON.parse(ph.getAttribute('data-t') || '[0.12,0.3,0.48,0.68]'), N = T.length, H = .015, top = 0, range = 1;
 var row = document.querySelector('[data-ref=row]');
 function measure(){ if (!pin) return; top = pin.offsetTop; range = Math.max(1, pin.offsetHeight - sc.clientHeight); }
 function stateFor(p){ var n = 0; while (n < N && p >= T[n]) n++; return n; }
