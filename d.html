@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<title>D · Same scene, one edge · Iconec</title>
+<title>D2 · The card carries on · Iconec</title>
 <style>
 @font-face{font-family:'Overused';src:url(ov-300.ttf) format('truetype');font-weight:300;font-display:swap}
 @font-face{font-family:'Overused';src:url(ov-400.ttf) format('truetype');font-weight:400;font-display:swap}
@@ -57,21 +57,73 @@ html,body{margin:0;background:transparent}
 .k1 .l1,.k2 .l2,.k3 .l3{color:var(--cr)}
 .k2 .l1,.k3 .l1,.k3 .l2{color:rgba(248,248,242,.5)}
 .bdy{color:rgba(248,248,242,.72);text-wrap:pretty}
-.d-tx{position:absolute;left:24px;right:24px;top:28px;height:156px;align-items:end}
-.d-tx>*{align-self:end}
-.d-tx .hh{font-size:36px}
-.d-tx .ls{margin-top:12px;display:grid}
-.d-tx .l{font-size:20px;line-height:1.3;letter-spacing:-.02em}
-.d-tx .bdy{margin-top:12px;font-size:17px;line-height:1.45}
-.d-cd{position:absolute;left:24px;right:24px;top:204px;width:auto;color:var(--ink)}
-.d-cd .ci{aspect-ratio:4/3}
-.d-i1{object-position:50% 58%;transition:filter 1s var(--e)}
-.k2 .d-i1{filter:saturate(.3)}
-.k3 .d-i1{filter:grayscale(1) brightness(.55)}
-.d-i2{object-position:50% 30%;opacity:0;transition:opacity .7s var(--e)}
-.k4 .d-i2{opacity:1}
-.d-fd{transition:opacity .6s var(--e)}
-.k3 .d-fd{opacity:.45}
+:root{--out:cubic-bezier(.16,1,.3,1);--in:cubic-bezier(.4,0,1,1)}
+.d2 .stg{background:var(--g)}
+.d2-wash{position:absolute;inset:0;background:#fff;opacity:0;will-change:opacity;transition:opacity .3s var(--out) .06s}
+.k5 .d2-wash{opacity:1;transition:opacity .3s var(--out)}
+/* story copy (D's), staged swap at k4: old leaves first, new arrives after */
+.d2-tx{position:absolute;left:24px;right:24px;top:28px;height:156px;align-items:end;transition:opacity .3s var(--out) .18s,transform .3s var(--out) .18s}
+.d2-tx>*{align-self:end}
+.d2-tx .hh{font-size:36px}.d2-tx .ls{margin-top:12px;display:grid}
+.d2-tx .l{font-size:20px;line-height:1.3;letter-spacing:-.02em;transition:color .3s var(--out)}
+.d2-tx .bdy{margin-top:12px;font-size:17px;line-height:1.45}
+.d2-tx .s1,.d2-cd .s1{transition:opacity .3s var(--out) .18s,transform .3s var(--out) .18s}
+.k4 .d2-tx .s1,.k5 .d2-tx .s1,.k4 .d2-cd .s1,.k5 .d2-cd .s1{opacity:0;transform:translateY(-4px);transition:opacity .18s var(--in),transform .18s var(--in)}
+.d2-tx .s2,.d2-cd .s2{transform:translateY(8px);transition:opacity .18s var(--in),transform .18s var(--in)}
+.k4 .d2-tx .s2,.k5 .d2-tx .s2,.k4 .d2-cd .s2,.k5 .d2-cd .s2{opacity:1;transform:none;transition:opacity .3s var(--out) .18s,transform .3s var(--out) .18s}
+.k5 .d2-tx{opacity:0;transform:translateY(-8px);transition:opacity .18s var(--in),transform .18s var(--in)}
+/* On rotation copy */
+.d2-rh{position:absolute;left:24px;right:24px;top:24px;color:var(--ink);pointer-events:none}
+.d2-rh .h{font-size:40px}
+.d2-rh p{margin-top:12px!important;font-size:17px;line-height:1.45;color:rgba(20,26,20,.68);text-wrap:pretty}
+.d2-rh>*{opacity:0;transform:translateY(8px);transition:opacity .18s var(--in),transform .18s var(--in)}
+.k5 .d2-rh>*{opacity:1;transform:none;transition:opacity .3s var(--out) .18s,transform .3s var(--out) .18s}
+.k5 .d2-rh>p{transition-delay:.22s}
+/* the row: hand-off card first, the rest slide in after it lands */
+.ph .d2-row{position:absolute;left:0;right:0;top:143px;display:flex;gap:12px;padding:0 24px;list-style:none;overflow:hidden;scroll-snap-type:x mandatory;scroll-padding:24px;scrollbar-width:none;color:var(--ink)}
+.d2-row::-webkit-scrollbar{display:none}
+.k5 .d2-row{overflow-x:auto}
+.d2-row>.cd{height:484px}
+.d2-row .ci{aspect-ratio:auto;height:305px}
+.d2-sib{opacity:0;transform:translateX(48px);pointer-events:none;transition:opacity .18s var(--in),transform .18s var(--in)}
+.k5 .d2-sib{opacity:1;transform:none;pointer-events:auto;transition:opacity .3s var(--out),transform .3s var(--out)}
+.k5 .d2-sib:nth-child(2){transition-delay:.2s}.k5 .d2-sib:nth-child(3){transition-delay:.24s}.k5 .d2-sib:nth-child(4){transition-delay:.28s}.k5 .d2-sib:nth-child(5){transition-delay:.32s}
+/* hand-off card: parts placed in the final (carousel) layout; the story look is expressed as transforms */
+.d2-cd{position:relative;flex:none;width:272px;height:484px;padding:0;background:none;scroll-snap-align:start}
+.d2-cd>*{position:absolute;transform-origin:0 0;will-change:transform}
+.d2-bg{inset:0;border-radius:6px;background:var(--card)}
+.d2-tg{left:14px;top:14px}
+.d2-ar{left:232px;top:14px}
+.d2-ph{left:14px;top:54px;width:244px;height:305px;border-radius:6px;overflow:hidden;background:#1B1D1C}
+.d2-im{position:absolute;transform-origin:0 0;will-change:transform;left:-41px;top:0;width:326px;height:305px}
+.d2-im img,.d2-im i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.d2-i1,.d2-ig{object-position:50% 58%}
+.d2-ig{filter:grayscale(1) brightness(.85);opacity:0}
+.d2-dk{background:#000;opacity:0}
+.d2-i2{object-position:50% 30%;opacity:0;transform:scale(1.04)}
+.d2-ig,.d2-dk{will-change:opacity;transition:opacity .3s var(--out)}
+.k2 .d2-ig{opacity:.7}.k3 .d2-ig,.k4 .d2-ig,.k5 .d2-ig{opacity:1}.k3 .d2-dk{opacity:.35}
+.d2-i2{will-change:opacity,transform;transition:opacity .18s var(--in),transform 0s linear .18s}
+.k4 .d2-i2,.k5 .d2-i2{opacity:1;transform:none;transition:opacity .3s var(--out),transform .3s var(--out)}
+.d2-nm{left:14px;right:14px;top:373px;transition:opacity .3s var(--out)}
+.k3 .d2-nm{opacity:.45}
+.d2-cb{left:14px;right:14px;top:435px;opacity:0}
+.k5 .d2-cb{opacity:1;transition:opacity .2s var(--out) .3s,transform .3s var(--out) .06s}
+/* story state (k0-k4) */
+.d2-bg{transform:translate(0.00px,61.00px) scale(1.3015,0.7748)}.d2-tg{transform:translate(0.00px,61.00px)}.d2-ar{transform:translate(82.00px,61.00px)}
+.d2-ph{transform:translate(0.00px,61.00px) scale(1.3361,0.8033)}.d2-im{transform:translate(41.00px,-37.35px) scale(0.7485,1.2449)}.d2-nm{transform:translate(0.00px,1.00px)}.d2-cb{transform:translate(0.00px,1.00px)}
+.d2-bg,.d2-tg,.d2-ar,.d2-ph,.d2-im{transition:transform .3s var(--out) .06s}
+.d2-nm{transition:transform .3s var(--out) .06s,opacity .3s var(--out)}
+.d2-cb{transition:opacity .12s var(--in),transform .3s var(--out) .06s}
+/* carousel state (k5): every part lands together, one clock */
+.k5 .d2-cd>*,.k5 .d2-im{transform:none}
+.k5 .d2-bg,.k5 .d2-tg,.k5 .d2-ar,.k5 .d2-ph,.k5 .d2-im,.k5 .d2-nm{transition:transform .3s var(--out) .06s,opacity .3s var(--out)}
+/* still frame of the hand-off, mid-move */
+.hand .d2-wash{opacity:.6}.hand .d2-tx{opacity:0}.hand .d2-rh>*{opacity:.35;transform:translateY(5px)}
+.hand .d2-sib{opacity:.25;transform:translateX(36px)}.hand .d2-cb{opacity:0}
+.hand .d2-bg{transform:translate(0.00px,27.45px) scale(1.1357,0.8987)}.hand .d2-tg{transform:translate(0.00px,27.45px)}.hand .d2-ar{transform:translate(36.90px,27.45px)}
+.hand .d2-ph{transform:translate(0.00px,27.45px) scale(1.1512,0.9115)}.hand .d2-im{transform:translate(18.45px,-16.81px) scale(0.8686,1.0971)}.hand .d2-nm{transform:translate(0.00px,0.45px)}
+@media (prefers-reduced-motion:reduce){.d2 *{transition:none!important}}
 
 .dev .ph{--vh:628px}
 .pin{height:calc(var(--vh) * 5)}.stg{height:var(--vh)}
@@ -107,7 +159,7 @@ html.bare .b-tx{top:calc(clamp(260px,calc(var(--vh) - 228px),520px) + 28px)}
 .mn:active,.jn:active,.cb a:active{transform:scale(.97)}.ar:active{transform:scale(.94)}
 .mn:focus-visible,.jn:focus-visible,.ar:focus-visible,.cb a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.ph *,.ph *::before{transition:none!important;animation:none!important}}
-
+.d2 .pin{height:calc(var(--vh) * 6)}
 </style>
 </head>
 <body>
@@ -181,29 +233,29 @@ html.bare .b-tx{top:calc(clamp(260px,calc(var(--vh) - 228px),520px) + 28px)}
 </clipPath>
 </defs>
 </svg>
-<div class="ph k0">
+<div class="ph d2 k0" data-t='[0.1, 0.25, 0.4, 0.56, 0.74]'>
 <header class="hd"><button class="mn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16"></path><path d="M4 15h16"></path></svg>Menu</button><img class="wm" src="wordmark.svg" alt="Iconec"><a class="jn" href="#">Join now</a></header>
 <div class="sc" data-ref="sc"><div class="sci">
 <section class="pin" data-ref="pin"><div class="stg">
-<div class="st d-tx"><div class="fade s1"><h2 class="h hh">Most fine jewelry</h2><div class="ls"><p class="l l1">is bought for one night,</p><p class="l l2">worn a handful of times,</p><p class="l l3">then forgotten in a drawer.</p></div></div><div class="fade s2"><h2 class="h hh">Iconec keeps it moving</h2><p class="bdy">14k to 18k gold and IGI-certified lab-grown diamonds, delivered free to your door across Dubai.</p></div></div>
-<article class="cd d-cd"><div class="ct"><div class="st "><div class="fade s1"><span class="tg">Bracelet</span></div><div class="fade s2"><span class="tg">Earrings</span></div></div><a class="ar" href="#" aria-label="Browse the catalog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-<div class="ci"><img class="d-i1" src="shuffle.jpg" alt="The Shuffle, a bracelet of diamond links, worn on the wrist"><img class="d-i2" src="olive-branch.jpg" alt="The Olive Branch, diamond drop earrings set with green stones, worn"></div>
-<div class="d-fd"><div class="st "><div class="fade s1"><h3 class="cn">The Shuffle</h3></div><div class="fade s2"><h3 class="cn">The Olive Branch</h3></div></div><p class="cm">14k to 18k gold · lab-grown diamonds</p></div>
-</article>
-</div></section>
-<section class="rot" data-ref="rot">
-<h2 class="h rh">On rotation</h2>
-<p class="rp">14k to 18k gold set with lab-grown diamonds. New pieces join the collection often.</p>
-<ul class="row">
-<li class="cd"><div class="ct"><span class="tg">Earrings</span><a class="ar" href="#" aria-label="Browse the catalog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="ci"><img src="olive-branch.jpg" alt="The Olive Branch, diamond drop earrings set with green stones, worn"></div><div><h3 class="cn">The Olive Branch</h3><p class="cm">14k to 18k gold · lab-grown diamonds</p></div><div class="cb"><span>Wear this piece</span><a href="#">Join now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></li>
-<li class="cd"><div class="ct"><span class="tg">Ring</span><a class="ar" href="#" aria-label="Browse the catalog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="ci"><img src="plume.jpg" alt="The Plume, a swirl of diamonds round a red centre stone, worn on the hand"></div><div><h3 class="cn">The Plume</h3><p class="cm">14k to 18k gold · lab-grown diamonds</p></div><div class="cb"><span>Wear this piece</span><a href="#">Join now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></li>
-<li class="cd"><div class="ct"><span class="tg">Necklace</span><a class="ar" href="#" aria-label="Browse the catalog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="ci"><img src="inheritance.jpg" alt="The Inheritance, three rows of diamonds set with green stones, worn"></div><div><h3 class="cn">The Inheritance</h3><p class="cm">14k to 18k gold · lab-grown diamonds</p></div><div class="cb"><span>Wear this piece</span><a href="#">Join now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></li>
-<li class="cd"><div class="ct"><span class="tg">Bracelet</span><a class="ar" href="#" aria-label="Browse the catalog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="ci"><img src="shuffle.jpg" alt="The Shuffle, a bracelet of diamond links, worn on the wrist"></div><div><h3 class="cn">The Shuffle</h3><p class="cm">14k to 18k gold · lab-grown diamonds</p></div><div class="cb"><span>Wear this piece</span><a href="#">Join now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></li>
-<li class="cd app"><div class="ct"><span class="tg">In the app</span><a class="ar" href="#" aria-label="Get the app"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><p>The app holds the full rotation.</p><div class="bd"><img src="app-store.svg" alt="Download on the App Store"><img src="google-play.webp" alt="Get it on Google Play"></div></li>
+<div class="d2-wash"></div>
+<div class="st d2-tx"><div class="fade s1"><h2 class="h hh">Most fine jewelry</h2><div class="ls"><p class="l l1">is bought for one night,</p><p class="l l2">worn a handful of times,</p><p class="l l3">then forgotten in a drawer.</p></div></div><div class="fade s2"><h2 class="h hh">Iconec keeps it moving</h2><p class="bdy">14k to 18k gold and IGI-certified lab-grown diamonds, delivered free to your door across Dubai.</p></div></div>
+<div class="d2-rh"><h2 class="h">On rotation</h2><p>14k to 18k gold set with lab-grown diamonds. New pieces join the collection often.</p></div>
+<ul class="d2-row" data-ref="row">
+<li class="cd d2-cd"><div class="d2-bg"></div>
+<div class="d2-tg"><div class="st "><div class="fade s1"><span class="tg">Bracelet</span></div><div class="fade s2"><span class="tg">Earrings</span></div></div></div>
+<a class="ar d2-ar" href="#" aria-label="Browse the catalog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+<div class="d2-ph"><div class="d2-im"><img class="d2-i1" src="shuffle.jpg" alt="The Shuffle, a bracelet of diamond links, worn on the wrist"><img class="d2-ig" src="shuffle.jpg" alt="" aria-hidden="true"><i class="d2-dk"></i><img class="d2-i2" src="olive-branch.jpg" alt="The Olive Branch, diamond drop earrings set with green stones, worn"></div></div>
+<div class="d2-nm"><div class="st "><div class="fade s1"><h3 class="cn">The Shuffle</h3></div><div class="fade s2"><h3 class="cn">The Olive Branch</h3></div></div><p class="cm">14k to 18k gold · lab-grown diamonds</p></div>
+<div class="cb d2-cb"><span>Wear this piece</span><a href="#">Join now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+</li>
+<li class="cd d2-sib"><div class="ct"><span class="tg">Ring</span><a class="ar" href="#" aria-label="Browse the catalog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="ci"><img src="plume.jpg" alt="The Plume, a swirl of diamonds round a red centre stone, worn on the hand"></div><div><h3 class="cn">The Plume</h3><p class="cm">14k to 18k gold · lab-grown diamonds</p></div><div class="cb"><span>Wear this piece</span><a href="#">Join now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></li>
+<li class="cd d2-sib"><div class="ct"><span class="tg">Necklace</span><a class="ar" href="#" aria-label="Browse the catalog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="ci"><img src="inheritance.jpg" alt="The Inheritance, three rows of diamonds set with green stones, worn"></div><div><h3 class="cn">The Inheritance</h3><p class="cm">14k to 18k gold · lab-grown diamonds</p></div><div class="cb"><span>Wear this piece</span><a href="#">Join now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></li>
+<li class="cd d2-sib"><div class="ct"><span class="tg">Bracelet</span><a class="ar" href="#" aria-label="Browse the catalog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="ci"><img src="shuffle.jpg" alt="The Shuffle, a bracelet of diamond links, worn on the wrist"></div><div><h3 class="cn">The Shuffle</h3><p class="cm">14k to 18k gold · lab-grown diamonds</p></div><div class="cb"><span>Wear this piece</span><a href="#">Join now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></li>
+<li class="cd app d2-sib"><div class="ct"><span class="tg">In the app</span><a class="ar" href="#" aria-label="Get the app"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><p>The app holds the full rotation.</p><div class="bd"><img src="app-store.svg" alt="Download on the App Store"><img src="google-play.webp" alt="Get it on Google Play"></div></li>
 </ul>
-<div class="bar"><i></i></div>
-</section>
+</div></section>
 <div class="tail"></div>
+
 </div></div>
 </div>
 </div>
@@ -214,19 +266,34 @@ var bare = /[?&]bare/.test(location.search) || (window.top === window.self && in
 if (bare) document.documentElement.classList.add('bare');
 var ph = document.querySelector('.ph'), sc = document.querySelector('[data-ref=sc]'),
     pin = document.querySelector('[data-ref=pin]'), rot = document.querySelector('[data-ref=rot]'), k = -1;
-function set(n){ if (n === k) return; ph.classList.remove('k' + k); ph.classList.add('k' + n); k = n; }
+function set(n){ if (n === k) return; ph.classList.remove('k' + k); ph.classList.add('k' + n); k = n;
+  if (row && n < N && row.scrollLeft) row.scrollTo({left: 0, behavior: 'smooth'}); }
 // measure once (and on resize / font load), never inside the scroll handler: no forced layout per frame
-var T = [.12, .3, .48, .68], H = .015, top = 0, range = 1;
+var T = JSON.parse(ph.getAttribute('data-t') || '[.12,.3,.48,.68]'), N = T.length, H = .015, top = 0, range = 1;
+var row = document.querySelector('[data-ref=row]');
 function measure(){ if (!pin) return; top = pin.offsetTop; range = Math.max(1, pin.offsetHeight - sc.clientHeight); }
-function stateFor(p){ var n = 0; while (n < 4 && p >= T[n]) n++; return n; }
+function stateFor(p){ var n = 0; while (n < N && p >= T[n]) n++; return n; }
 function onScroll(){
   if (!pin) return;
   var p = Math.min(1, Math.max(0, (sc.scrollTop - top) / range));
   // hysteresis: hold the current state until the scroll is clearly past its edge, so it never flickers at a threshold
-  if (k >= 0 && p >= (k ? T[k - 1] - H : -1) && p < (k < 4 ? T[k] + H : 2)) return;
+  if (k >= 0 && p >= (k ? T[k - 1] - H : -1) && p < (k < N ? T[k] + H : 2)) return;
   set(stateFor(p));
 }
-measure(); addEventListener('resize', function(){ measure(); onScroll(); });
+// D2 full screen: the story card spans the phone's width, so its hand-off transforms are worked out for that width
+function d2fit(){
+  if (!bare || !ph.classList.contains('d2')) return;
+  var SW = ph.clientWidth, WA = SW - 48, pw = WA - 28, phh = pw * .75, NMA = 54 + phh + 14, HA = NMA + 62,
+      iw = Math.max(pw, 244), ih = Math.max(phh, 305), ix = -(iw - 244) / 2, sx = pw / 244, sy = phh / 305,
+      tx = -ix, ty = -((ih - phh) / 2) / sy, DY = 61, f = function(n){ return n.toFixed(4); };
+  var el = document.getElementById('d2fit') || document.head.appendChild(Object.assign(document.createElement('style'), {id: 'd2fit'}));
+  el.textContent = '.d2-bg{transform:translate(0,' + DY + 'px) scale(' + f(WA / 272) + ',' + f(HA / 484) + ')}' +
+    '.d2-tg{transform:translate(0,' + DY + 'px)}.d2-ar{transform:translate(' + f(WA - 272) + 'px,' + DY + 'px)}' +
+    '.d2-ph{transform:translate(0,' + DY + 'px) scale(' + f(sx) + ',' + f(sy) + ')}' +
+    '.d2-im{left:' + f(ix) + 'px;width:' + f(iw) + 'px;height:' + f(ih) + 'px;transform:translate(' + f(tx) + 'px,' + f(ty) + 'px) scale(' + f(1 / sx) + ',' + f(1 / sy) + ')}' +
+    '.d2-nm,.d2-cb{transform:translate(0,' + f(DY + NMA - 373) + 'px)}';
+}
+d2fit(); measure(); addEventListener('resize', function(){ d2fit(); measure(); onScroll(); });
 if (document.fonts) document.fonts.ready.then(function(){ measure(); onScroll(); });
 var at = new URLSearchParams(location.search).get('at');
 if (at) { ph.classList.add('still'); sc.scrollTop = at.indexOf('rot') === 0 ? rot.offsetTop - Number(at.slice(3) || 0) : Number(at); }
