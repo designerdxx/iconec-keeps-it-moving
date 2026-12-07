@@ -90,13 +90,10 @@ html.bare .b-tx{top:calc(clamp(260px,calc(var(--vh) - 228px),520px) + 28px)}
 .ph.k4 .s2{opacity:1;transform:none;transition:opacity .3s var(--out) .14s,transform .3s var(--out) .14s}
 /* story lines light as you reach them */
 .ph .l{transition:color .3s var(--out)}
-/* B: the light goes out slowly (ambient, scroll-led), the next piece opens fast and settles long */
-.ph .b-i1,.ph .b-dim,.ph .d-i1{transition-duration:.6s;transition-timing-function:var(--out)}
-.ph .rv{transition:clip-path .24s var(--in)}
-.ph .rv img{transition:transform .24s var(--in)}
-.ph.k4 .rv{transition:clip-path .7s var(--out)}
-.ph.k4 .rv img{transition:transform .9s var(--out)}
-.ph .rv img{transform:scale(1.15)}.ph.k4 .rv img{transform:none}
+/* B's photo motion lives in B_CSS (opacity + transform only). D keeps its own fade */
+.ph .d-i1{transition-duration:.6s;transition-timing-function:var(--out)}
+/* B: new copy waits for the photo to lead (photo 0-300ms, copy from 180ms) */
+.ph.k4 .b-tx .s2,.ph.k4 .b-tags .s2{transition-delay:.18s}
 /* D: piece change */
 .ph .d-i2{transition:opacity .18s var(--in)}.ph.k4 .d-i2{transition:opacity .3s var(--out)}
 .ph .d-fd{transition:opacity .3s var(--out)}
@@ -218,12 +215,19 @@ if (bare) document.documentElement.classList.add('bare');
 var ph = document.querySelector('.ph'), sc = document.querySelector('[data-ref=sc]'),
     pin = document.querySelector('[data-ref=pin]'), rot = document.querySelector('[data-ref=rot]'), k = -1;
 function set(n){ if (n === k) return; ph.classList.remove('k' + k); ph.classList.add('k' + n); k = n; }
+// measure once (and on resize / font load), never inside the scroll handler: no forced layout per frame
+var T = [.12, .3, .48, .68], H = .015, top = 0, range = 1;
+function measure(){ if (!pin) return; top = pin.offsetTop; range = Math.max(1, pin.offsetHeight - sc.clientHeight); }
+function stateFor(p){ var n = 0; while (n < 4 && p >= T[n]) n++; return n; }
 function onScroll(){
   if (!pin) return;
-  var range = pin.offsetHeight - sc.clientHeight;
-  var p = Math.min(1, Math.max(0, (sc.scrollTop - pin.offsetTop) / range));
-  set(p < .12 ? 0 : p < .3 ? 1 : p < .48 ? 2 : p < .68 ? 3 : 4);
+  var p = Math.min(1, Math.max(0, (sc.scrollTop - top) / range));
+  // hysteresis: hold the current state until the scroll is clearly past its edge, so it never flickers at a threshold
+  if (k >= 0 && p >= (k ? T[k - 1] - H : -1) && p < (k < 4 ? T[k] + H : 2)) return;
+  set(stateFor(p));
 }
+measure(); addEventListener('resize', function(){ measure(); onScroll(); });
+if (document.fonts) document.fonts.ready.then(function(){ measure(); onScroll(); });
 var at = new URLSearchParams(location.search).get('at');
 if (at) { ph.classList.add('still'); sc.scrollTop = at.indexOf('rot') === 0 ? rot.offsetTop - Number(at.slice(3) || 0) : Number(at); }
 sc.addEventListener('scroll', onScroll, {passive: true}); onScroll();

@@ -57,18 +57,22 @@ html,body{margin:0;background:transparent}
 .k1 .l1,.k2 .l2,.k3 .l3{color:var(--cr)}
 .k2 .l1,.k3 .l1,.k3 .l2{color:rgba(248,248,242,.5)}
 .bdy{color:rgba(248,248,242,.72);text-wrap:pretty}
-.rv{clip-path:inset(50% 50% 50% 50%);transition:clip-path 1.1s var(--e)}
-.rv img{transform:scale(1.4);transition:transform 1.6s var(--e)}
-.k4 .rv{clip-path:inset(0 0 0 0)}.k4 .rv img{transform:none}
-.b-ph{position:absolute;top:0;left:0;right:0;height:400px;overflow:hidden;background:#1B1D1C}
+:root{--out:cubic-bezier(.16,1,.3,1);--in:cubic-bezier(.4,0,1,1)}
+.b-ph{position:absolute;top:0;left:0;right:0;height:400px;overflow:hidden;background:#1B1D1C;isolation:isolate}
 .b-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.b-i1{object-position:50% 60%;transition:filter 1s var(--e)}
-.k2 .b-i1{filter:saturate(.25) brightness(.94)}
-.k3 .b-i1,.k4 .b-i1{filter:grayscale(1) brightness(.6)}
-.b-dim{position:absolute;inset:0;background:var(--g);opacity:0;transition:opacity 1s var(--e)}
+.b-i1,.b-ig{object-position:50% 60%}
+/* composited only: the grey copy is filtered once (never animated) and fades in; the green wash fades over it */
+.b-ig{filter:grayscale(1) brightness(.9);opacity:0}
+.b-dim{position:absolute;inset:0;background:var(--g);opacity:0}
+.b-ig,.b-dim{will-change:opacity;transition:opacity .3s var(--out)}
+.k2 .b-ig{opacity:.75}
+.k3 .b-ig,.k4 .b-ig{opacity:1}
 .k3 .b-dim,.k4 .b-dim{opacity:.9}
-.b-rv{position:absolute;inset:0;overflow:hidden}
-.b-rv img{object-position:50% 30%}
+/* next piece: one clock, 300ms ease-out fade + 1.06 to 1 settle; leaves in 180ms ease-in, scale resets once hidden */
+.b-rv{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity;transition:opacity .18s var(--in)}
+.b-rv img{object-position:50% 30%;transform:scale(1.06);will-change:transform;transition:transform 0s linear .18s}
+.k4 .b-rv{opacity:1;transition:opacity .3s var(--out)}
+.k4 .b-rv img{transform:none;transition:transform .3s var(--out)}
 .b-tags{position:absolute;z-index:2;left:16px;bottom:16px}
 .b-tags .tg{background:var(--card)}
 .b-tx{position:absolute;left:24px;right:24px;top:428px}
@@ -76,6 +80,13 @@ html,body{margin:0;background:transparent}
 .b-tx .ls{margin-top:14px;display:grid;gap:1px}
 .b-tx .l{font-size:21px;line-height:1.3;letter-spacing:-.02em}
 .b-tx .bdy{margin-top:14px;font-size:17px;line-height:1.45;max-width:32ch}
+/* copy: old leaves first (180ms ease-in), new arrives after the photo leads (300ms ease-out from 180ms) */
+.b-tx .s1,.b-tags .s1{transition:opacity .3s var(--out) .18s,transform .3s var(--out) .18s}
+.k4 .b-tx .s1,.k4 .b-tags .s1{opacity:0;transform:translateY(-4px);transition:opacity .18s var(--in),transform .18s var(--in)}
+.b-tx .s2,.b-tags .s2{transform:translateY(8px);transition:opacity .18s var(--in),transform .18s var(--in)}
+.k4 .b-tx .s2,.k4 .b-tags .s2{transform:none;transition:opacity .3s var(--out) .18s,transform .3s var(--out) .18s}
+.b-tx .l{transition:color .3s var(--out)}
+@media (prefers-reduced-motion:reduce){.b-ig,.b-dim,.b-rv,.b-rv img,.b-tx *,.b-tags *{transition:none!important}}
 
 .dev .ph{--vh:628px}
 .pin{height:calc(var(--vh) * 5)}.stg{height:var(--vh)}
@@ -94,13 +105,10 @@ html.bare .b-tx{top:calc(clamp(260px,calc(var(--vh) - 228px),520px) + 28px)}
 .ph.k4 .s2{opacity:1;transform:none;transition:opacity .3s var(--out) .14s,transform .3s var(--out) .14s}
 /* story lines light as you reach them */
 .ph .l{transition:color .3s var(--out)}
-/* B: the light goes out slowly (ambient, scroll-led), the next piece opens fast and settles long */
-.ph .b-i1,.ph .b-dim,.ph .d-i1{transition-duration:.6s;transition-timing-function:var(--out)}
-.ph .rv{transition:clip-path .24s var(--in)}
-.ph .rv img{transition:transform .24s var(--in)}
-.ph.k4 .rv{transition:clip-path .7s var(--out)}
-.ph.k4 .rv img{transition:transform .9s var(--out)}
-.ph .rv img{transform:scale(1.15)}.ph.k4 .rv img{transform:none}
+/* B's photo motion lives in B_CSS (opacity + transform only). D keeps its own fade */
+.ph .d-i1{transition-duration:.6s;transition-timing-function:var(--out)}
+/* B: new copy waits for the photo to lead (photo 0-300ms, copy from 180ms) */
+.ph.k4 .b-tx .s2,.ph.k4 .b-tags .s2{transition-delay:.18s}
 /* D: piece change */
 .ph .d-i2{transition:opacity .18s var(--in)}.ph.k4 .d-i2{transition:opacity .3s var(--out)}
 .ph .d-fd{transition:opacity .3s var(--out)}
@@ -192,7 +200,7 @@ html.bare .b-tx{top:calc(clamp(260px,calc(var(--vh) - 228px),520px) + 28px)}
 <header class="hd"><button class="mn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16"></path><path d="M4 15h16"></path></svg>Menu</button><img class="wm" src="wordmark.svg" alt="Iconec"><a class="jn" href="#">Join now</a></header>
 <div class="sc" data-ref="sc"><div class="sci">
 <section class="pin" data-ref="pin"><div class="stg">
-<figure class="b-ph"><img class="b-i1" src="shuffle.jpg" alt="The Shuffle, a bracelet of diamond links, worn on the wrist"><div class="b-dim"></div><div class="b-rv rv"><img src="olive-branch.jpg" alt="The Olive Branch, diamond drop earrings set with green stones, worn"></div><div class="st b-tags"><div class="fade s1"><span class="tg">Bracelet</span></div><div class="fade s2"><span class="tg">Earrings</span></div></div></figure>
+<figure class="b-ph"><img class="b-i1" src="shuffle.jpg" alt="The Shuffle, a bracelet of diamond links, worn on the wrist"><img class="b-ig" src="shuffle.jpg" alt="" aria-hidden="true"><div class="b-dim"></div><div class="b-rv"><img src="olive-branch.jpg" alt="The Olive Branch, diamond drop earrings set with green stones, worn"></div><div class="st b-tags"><div class="fade s1"><span class="tg">Bracelet</span></div><div class="fade s2"><span class="tg">Earrings</span></div></div></figure>
 <div class="st b-tx"><div class="fade s1"><h2 class="h hh">Most fine jewelry</h2><div class="ls"><p class="l l1">is bought for one night,</p><p class="l l2">worn a handful of times,</p><p class="l l3">then forgotten in a drawer.</p></div></div><div class="fade s2"><h2 class="h hh">Iconec keeps it moving</h2><p class="bdy">14k to 18k gold and IGI-certified lab-grown diamonds, delivered free to your door across Dubai.</p></div></div>
 </div></section>
 <section class="rot" data-ref="rot">
@@ -219,12 +227,19 @@ if (bare) document.documentElement.classList.add('bare');
 var ph = document.querySelector('.ph'), sc = document.querySelector('[data-ref=sc]'),
     pin = document.querySelector('[data-ref=pin]'), rot = document.querySelector('[data-ref=rot]'), k = -1;
 function set(n){ if (n === k) return; ph.classList.remove('k' + k); ph.classList.add('k' + n); k = n; }
+// measure once (and on resize / font load), never inside the scroll handler: no forced layout per frame
+var T = [.12, .3, .48, .68], H = .015, top = 0, range = 1;
+function measure(){ if (!pin) return; top = pin.offsetTop; range = Math.max(1, pin.offsetHeight - sc.clientHeight); }
+function stateFor(p){ var n = 0; while (n < 4 && p >= T[n]) n++; return n; }
 function onScroll(){
   if (!pin) return;
-  var range = pin.offsetHeight - sc.clientHeight;
-  var p = Math.min(1, Math.max(0, (sc.scrollTop - pin.offsetTop) / range));
-  set(p < .12 ? 0 : p < .3 ? 1 : p < .48 ? 2 : p < .68 ? 3 : 4);
+  var p = Math.min(1, Math.max(0, (sc.scrollTop - top) / range));
+  // hysteresis: hold the current state until the scroll is clearly past its edge, so it never flickers at a threshold
+  if (k >= 0 && p >= (k ? T[k - 1] - H : -1) && p < (k < 4 ? T[k] + H : 2)) return;
+  set(stateFor(p));
 }
+measure(); addEventListener('resize', function(){ measure(); onScroll(); });
+if (document.fonts) document.fonts.ready.then(function(){ measure(); onScroll(); });
 var at = new URLSearchParams(location.search).get('at');
 if (at) { ph.classList.add('still'); sc.scrollTop = at.indexOf('rot') === 0 ? rot.offsetTop - Number(at.slice(3) || 0) : Number(at); }
 sc.addEventListener('scroll', onScroll, {passive: true}); onScroll();
